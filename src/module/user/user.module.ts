@@ -1,4 +1,11 @@
 import { Module } from '@nestjs/common';
-
-@Module({})
+import { UserService } from './user.service';
+import { UserController } from './user.controller';
+import { PrismaModule } from '../common/prisma/prisma.module';
+@Module({
+  imports: [PrismaModule],
+  controllers: [UserController],
+  providers: [UserService],
+  exports: [],
+})
 export class UserModule {}
